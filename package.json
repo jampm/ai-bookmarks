@@ -1,0 +1,10 @@
+{
+  "name": "shiqian-ai-bookmarks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/background.test.mjs",
+    "check": "npm test && node --check background.js && node --check bookmark-manager.js && node --check options.js",
+    "package": "sh scripts/package-release.sh"
+  }
+}

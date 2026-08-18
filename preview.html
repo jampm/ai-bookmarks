@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="bookmark-manager.css?v=22">
+  <title>AI书签预览</title>
+</head>
+<body>
+  <main>
+    <header>
+      <div id="classificationModes">
+        <button data-mode="ai" class="active"><img class="mode-logo" src="icons/ai-bookmark-32.png" alt="">AI书签</button>
+        <button data-mode="browser">浏览器分类</button>
+      </div>
+      <div class="search">
+        <img src="icons/search.svg" alt="">
+        <input id="search" type="search" placeholder="搜索标题、网址或 AI 标签…" autocomplete="off">
+        <kbd>⌘ K</kbd>
+      </div>
+      <div class="actions">
+        <button id="undoBatch" hidden>撤销</button>
+        <button id="aiOrganize"><img src="icons/sparkles.svg" alt="">AI 整理</button>
+        <button id="settings" class="icon-action" aria-label="设置" title="设置"><img src="icons/settings.svg" alt=""></button>
+      </div>
+      <nav id="views">
+        <button data-view="all" class="active">全部</button>
+        <button data-view="recent">最近</button>
+        <button data-view="pending">待整理 <b id="pendingCount">0</b></button>
+        <button data-view="duplicates">重复 <b id="duplicateCount" hidden>0</b></button>
+        <button data-view="invalid">已失效 <b id="invalidCount" hidden>0</b></button>
+        <button data-browser-root="bar" hidden>书签栏</button>
+        <button data-browser-root="other" hidden>其他书签</button>
+        <button id="rootNav"><img src="icons/ai-bookmark-32.png" alt=""><span id="location">AI书签</span></button>
+      </nav>
+    </header>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <section id="bookmarks" aria-label="书签列表" tabindex="-1"></section>
+  </main>
+  <script src="preview-mock.js?v=24"></script>
+  <script type="module" src="bookmark-manager.js?v=24"></script>
+</body>
+</html>

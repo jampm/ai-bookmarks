@@ -1,0 +1,6 @@
+#bookmarkTooltip{position:fixed;z-index:1000;width:340px;max-height:250px;overflow:auto;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:var(--surface);box-shadow:0 10px 30px rgba(24,57,53,.2);pointer-events:none;color:var(--ink);font-size:13px;line-height:1.5}
+#bookmarkTooltip[hidden]{display:none}
+#bookmarkTooltip>div{display:grid;grid-template-columns:82px minmax(0,1fr);gap:9px;padding:4px 0}
+#bookmarkTooltip b{color:var(--brand-strong);font-weight:750}
+#bookmarkTooltip span{white-space:pre-wrap;overflow-wrap:anywhere}
+#bookmarkTooltip .tooltip-url span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

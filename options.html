@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="options.css?v=9">
+  <title>AI书签设置</title>
+</head>
+<body>
+  <main>
+    <header><div><img class="brand-logo" src="icons/ai-bookmark-128.png" alt="AI书签 Logo"><h1>AI书签设置</h1><p>AI 自动整理 Chrome 书签，建立独立虚拟分类，不移动原书签。</p></div><button id="closeOptions" type="button">关闭设置</button></header>
+    <form>
+      <section>
+        <div class="section-title"><b>显示与操作</b><small>设置书签栏的布局和交互方式</small></div>
+        <fieldset class="setting-row"><legend>主题色</legend><div class="choices" data-setting="theme"><button type="button" data-value="system">跟随系统</button><button type="button" data-value="light">浅色</button><button type="button" data-value="dark">深色</button></div></fieldset>
+        <fieldset class="setting-row"><legend>书签打开方式</legend><div class="choices" data-setting="bookmarkOpenMode"><button type="button" data-value="current">当前页</button><button type="button" data-value="tab">新标签</button><button type="button" data-value="background">新标签（后台）</button></div></fieldset>
+        <fieldset class="setting-row"><legend>目录悬停进入</legend><div class="choices" data-setting="hoverEnter"><button type="button" data-value="off">关闭</button><button type="button" data-value="slow">缓慢</button><button type="button" data-value="medium">适中</button><button type="button" data-value="fast">快速</button></div></fieldset>
+        <fieldset class="setting-row startup"><legend>启动位置</legend><div class="choices" data-setting="startupLocation"><button type="button" data-value="bookmarksBar">书签栏</button><button type="button" data-value="otherBookmarks">其他书签</button><button id="customStartup" type="button" data-value="custom" disabled title="在书签栏中右键文件夹设置">指定目录</button><button type="button" data-value="last">上次目录</button><button type="button" data-value="lastScroll">上次目录和滚动条</button></div></fieldset>
+        <fieldset class="setting-row"><legend>书签排列方向</legend><div class="choices" data-setting="scrollDirection"><button type="button" data-value="horizontal">横向优先</button><button type="button" data-value="vertical">纵向优先</button><small class="choice-help">纵向优先按列阅读；超过可见宽度时横向滚动。</small></div></fieldset>
+        <fieldset class="setting-row"><legend>布局列数</legend><div class="choices number-choices" data-setting="columns"><button type="button" data-value="1">1</button><button type="button" data-value="2">2</button><button type="button" data-value="3">3</button><button type="button" data-value="4">4</button><button type="button" data-value="5">5</button><button type="button" data-value="6">6</button><button type="button" data-value="7">7</button><button type="button" data-value="8">8</button></div></fieldset>
+        <label class="setting-row input-row"><span>每列条数</span><div><input id="itemsPerColumn" type="number" min="4" max="30"><small>推荐 10；列宽最低保持可读，6～8 列会自动出现滚动。</small></div></label>
+      </section>
+
+      <section>
+        <div class="section-title"><b>AI 自动分类</b><small>基于原生目录和真实网页内容建立虚拟分组，不移动 Chrome 原生书签</small></div>
+        <label class="toggle-row"><span><b>收藏后自动分类</b><small>需配置 AI API；未配置时保留为尚未 AI 分类，不使用本地关键词规则</small></span><input id="autoOrganize" type="checkbox" role="switch"></label>
+        <label class="toggle-row"><span><b>分析页面内容</b><small>访问网址并读取网页标题、网站介绍、关键词和正文摘要</small></span><input id="contentAnalysis" type="checkbox" role="switch"></label>
+        <div class="field-grid">
+          <label>待整理置信度<input id="pendingConfidence" type="number" min="0.3" max="0.9" step="0.05"></label>
+          <label>高置信度阈值<input id="highConfidence" type="number" min="0.6" max="1" step="0.05"></label>
+          <label>待整理 AI 分类名称<input id="pendingFolder"></label>
+          <label class="wide">不自动分析的域名<textarea id="excludedDomains" rows="3" placeholder="bank.example.com&#10;intranet.company.com"></textarea></label>
+        </div>
+        <div class="taxonomy-maintenance"><span><b>AI 分类体系</b><small>日常 AI 整理只归类新增网址；当分类过大、过碎或无法覆盖新主题时，可重新分析全部书签并生成新的分类树。</small></span><button id="rebuildTaxonomy" type="button" class="secondary">重新生成分类体系</button><p id="taxonomyHint" role="status"></p></div>
+      </section>
+
+      <section>
+        <div class="section-title"><b>AI 服务</b><small>API Key 仅保存在当前浏览器</small></div>
+        <div class="field-grid">
+          <label>AI 服务商<select id="provider"><option value="deepseek">DeepSeek</option><option value="openai">OpenAI</option><option value="custom">自定义兼容接口</option></select></label>
+          <label id="modelPresetField">模型<select id="modelPreset"></select></label>
+          <label id="customModelField" hidden>模型名称<input id="model" required placeholder="输入兼容接口的模型名称"></label>
+          <label class="wide">API 地址<input id="endpoint" type="url" required></label>
+          <label>API Key<span class="password-field"><input id="apiKey" type="password" placeholder="输入所选服务商的 API Key" autocomplete="off"><button id="toggleApiKey" type="button" aria-pressed="false">显示</button></span></label>
+          <label>每次批量分析数量<input id="maxItems" type="number" min="5" max="100"></label>
+          <p id="testHint" class="wide field-hint" role="status"></p>
+        </div>
+      </section>
+
+      <section class="about-section">
+        <div class="section-title"><b>关于 AI书签</b><small>版本、版权与数据说明</small></div>
+        <dl class="about-grid">
+          <div><dt>版本</dt><dd>0.4.0</dd></div>
+          <div><dt>作者</dt><dd>Jam</dd></div>
+          <div><dt>著作权</dt><dd>Copyright © 2026 Jam. All Rights Reserved.</dd></div>
+          <div><dt>产品说明</dt><dd>AI 分类保存在扩展本地，不会移动 Chrome 原生书签；只有用户明确执行编辑或清理时才会修改原生书签。</dd></div>
+          <div><dt>数据说明</dt><dd>使用 AI 分类时，书签标题、网址、原生目录路径及可选的网页摘要会发送给用户配置的 AI 服务商；API Key 仅保存在当前浏览器。</dd></div>
+        </dl>
+      </section>
+
+      <footer><span id="saved" role="status"></span><div><button id="test" type="button" class="secondary">测试连接</button><button type="submit">保存设置</button></div></footer>
+    </form>
+  </main>
+  <script type="module" src="options.js?v=9"></script>
+</body>
+</html>

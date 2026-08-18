@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "AI书签",
+  "short_name": "AI书签",
+  "version": "0.4.0",
+  "version_name": "0.4.0",
+  "author": "Jam",
+  "description": "AI 自动整理 Chrome 书签，建立独立虚拟分类，不移动原书签。",
+  "icons": {
+    "16": "icons/ai-bookmark-16.png",
+    "32": "icons/ai-bookmark-32.png",
+    "48": "icons/ai-bookmark-48.png",
+    "128": "icons/ai-bookmark-128.png"
+  },
+  "permissions": ["bookmarks", "storage", "tabs", "scripting", "favicon"],
+  "host_permissions": ["https://*/*", "http://*/*"],
+  "action": {
+    "default_title": "AI书签",
+    "default_icon": {
+      "16": "icons/ai-bookmark-16.png",
+      "32": "icons/ai-bookmark-32.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "commands": { "_execute_action": { "suggested_key": { "default": "Ctrl+Shift+B", "mac": "Command+Shift+B" } } }
+}
